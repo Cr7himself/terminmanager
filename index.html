@@ -1,17 +1,318 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10172a"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png"><title>Terminmanager</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Terminmanager</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#0b1020;--surface:#141d32;--surface2:#1b2740;--line:#293652;--text:#edf2ff;--muted:#91a0bd;--blue:#7292ff;--purple:#9b78f4;--shadow:0 24px 70px #0006}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#344b8a55,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}body.light{color-scheme:light;--bg:#f3f6fc;--surface:#fff;--surface2:#f0f3fa;--line:#e1e7f2;--text:#17213a;--muted:#6d7890;--shadow:0 24px 70px #25365a20;background:radial-gradient(ellipse at 75% -10%,#dce6ff,transparent 38%),var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 max(calc((100vw - 1120px)/2),28px);gap:50px;background:#0d1528b8;backdrop-filter:blur(18px);position:sticky;top:0;z-index:5}.light .top{background:#ffffffc9}.brand{font:800 19px Manrope;letter-spacing:-.7px;white-space:nowrap}.nav{display:flex;gap:7px}.nav button,.theme{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:10px;font-size:13px}.nav button.active,.nav button:hover,.theme:hover{background:var(--surface2);color:var(--text)}.by{margin-left:auto;font-size:12px;color:var(--muted);letter-spacing:.3px}.topadd{border:0;border-radius:10px;width:38px;height:38px;background:linear-gradient(120deg,#5c88ff,#9673ed);color:#fff;font-size:23px;line-height:1;box-shadow:0 8px 25px #6687ff35}.nav button[data-page="appointments"]{white-space:nowrap}.wrap{max-width:1120px;margin:auto;padding:48px 28px 90px}.welcome,.pagehead{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:27px}.eyebrow{font-size:10px;letter-spacing:1.7px;color:#91a9ff;font-weight:700;margin-bottom:9px}.welcome h1,.pagehead h1{font:800 clamp(26px,4vw,36px) Manrope;letter-spacing:-1.3px;margin:0 0 8px}.sub{color:var(--muted);font-size:14px;margin:0}.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(120deg,#5c88ff,#9673ed);color:white;font-weight:700;font-size:13px;box-shadow:0 8px 25px #6687ff35}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:var(--surface2);box-shadow:none;color:var(--text);border:1px solid var(--line)}.hero{position:relative;overflow:hidden;border:1px solid #647cdb55;border-radius:24px;padding:34px 38px;min-height:300px;background:linear-gradient(115deg,#18294c 0%,#263d72 55%,#5a4b9b 130%);box-shadow:0 24px 60px #080d1c66}.hero:after{content:'✦';position:absolute;right:10%;top:12%;font-size:45px;color:#c9dcff99}.hero .eyebrow{color:#b6c8ff}.hero h2{font:700 19px Manrope;color:#d9e3ff;margin:0 0 14px}.hero h3{font:800 clamp(28px,5vw,43px) Manrope;margin:0 0 16px;letter-spacing:-1.2px}.meta{display:flex;gap:18px;flex-wrap:wrap;color:#d4def9;font-size:13px}.count{display:flex;align-items:center;gap:9px;margin-top:27px}.count b{font:800 27px Manrope}.count span{font-size:10px;color:#c5d3f5;margin-right:8px}.hero .empty{max-width:500px;color:#d1dcfa;font-size:14px;line-height:1.6}.hero .empty .btn{margin-top:12px;background:#ffffff20;border:1px solid #ffffff3b;box-shadow:none}.section{display:flex;align-items:end;justify-content:space-between;margin:42px 0 15px}.section h2{font:700 22px Manrope;margin:0}.link{border:0;background:none;color:#aabaff;font-size:12px;font-weight:700}.list{display:grid;gap:10px}.row{display:flex;align-items:center;gap:15px;padding:16px 18px;border:1px solid var(--line);background:var(--surface);border-radius:15px;transition:.18s}.row:hover{border-color:#7994ef88;transform:translateY(-1px)}.date{width:48px;height:52px;border-radius:11px;background:var(--surface2);display:grid;place-content:center;text-align:center;flex-shrink:0}.date b{font:800 19px Manrope}.date span{font-size:10px;color:var(--muted);text-transform:uppercase}.rowmain{min-width:0;flex:1}.rowmain h3{font:700 14px Manrope;margin:0 0 7px}.rowmeta{font-size:11px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}.actions{display:flex;gap:3px}.actions button,.close{border:0;background:transparent;color:var(--muted);padding:8px;border-radius:8px}.actions button:hover,.close:hover{background:var(--surface2);color:var(--text)}.done h3{text-decoration:line-through}.tag{font-size:10px;color:#69d7bd;margin-left:8px}.emptybox{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:13px}.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);margin:5px 0 20px;outline:none}.sectionlabel{font:700 16px Manrope;margin:25px 0 12px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.card h3{font:700 15px Manrope;margin:0 0 9px}.card p{font-size:12px;color:var(--muted);line-height:1.6}.modalbg{position:fixed;inset:0;background:#050914bb;backdrop-filter:blur(7px);display:none;place-items:center;padding:18px;z-index:10}.modalbg.show{display:grid}.modal{width:min(580px,100%);max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:21px;padding:25px;box-shadow:var(--shadow)}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modalhead h2{font:800 22px Manrope;margin:0}.form{display:grid;gap:13px}.form label{font-size:11px;color:var(--muted);font-weight:700;display:grid;gap:7px}.form input,.form textarea,.form select{width:100%;padding:11px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:9px;color:var(--text);outline:none}.form input:focus,.form textarea:focus{border-color:var(--blue)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.checks{display:flex;gap:12px;flex-wrap:wrap}.checks label{display:flex;align-items:center;gap:5px;background:var(--surface2);padding:9px;border-radius:8px}.checks input{width:auto}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);padding:12px 17px;border-radius:11px;background:#23365b;color:white;box-shadow:var(--shadow);font-size:12px;z-index:20;display:none}.mobile{display:none}
-@media(max-width:720px){.top{height:65px;padding:0 17px;gap:9px}.nav{display:none}.topadd{width:35px;height:35px;margin-left:auto}.by{margin-left:0}.by{margin-left:auto}.wrap{padding:30px 16px 100px}.welcome{align-items:flex-start}.welcome>.btn,.pagehead>.btn{padding:11px;font-size:0}.welcome>.btn:after,.pagehead>.btn:after{content:'+';font-size:21px}.hero{padding:26px 22px;min-height:280px}.hero:after{right:7%;top:10%}.meta{display:grid;gap:9px}.settings{grid-template-columns:1fr}.row{gap:9px;padding:12px}.date{width:42px;height:47px}.rowmeta{gap:7px}.actions{gap:0}.actions button{padding:6px}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;height:68px;justify-content:space-around;align-items:center;background:#101a30ed;border-top:1px solid var(--line);z-index:6}.light .mobile{background:#ffffffed}.mobile button{border:0;background:none;color:var(--muted);font-size:10px;display:grid;justify-items:center;gap:3px}.mobile .add{width:43px;height:43px;border-radius:14px;background:linear-gradient(120deg,#5c88ff,#9673ed);color:white;font-size:23px;display:grid;place-items:center}.two{grid-template-columns:1fr}.section{margin-top:32px}}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c32;--panel2:#1a2540;--text:#eef3ff;--muted:#9ba9c5;--line:#293653;--blue:#6c8cff;--purple:#9b79ff;--teal:#40d6c5}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -10%,#263767 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;background:#0b1020dc;backdrop-filter:blur(18px);z-index:5}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.6px}
+.brand span{color:var(--blue)}
+.by{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;align-items:center}
+button,input,textarea,select{font:inherit}
+button{border:0;cursor:pointer;color:inherit}
+.nav{background:transparent;color:var(--muted);padding:10px 14px;border-radius:12px}
+.nav.active,.nav:hover{background:#ffffff10;color:var(--text)}
+.primary{background:linear-gradient(120deg,var(--blue),var(--purple));padding:11px 17px;border-radius:13px;font-weight:700;box-shadow:0 8px 24px #657fff30}
+.primary:hover{filter:brightness(1.1)}
+main{max-width:1120px;margin:42px auto;padding:0 24px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+h1{font-size:30px;letter-spacing:-1px;margin:0 0 5px}
+.sub{color:var(--muted)}
+.hero{background:linear-gradient(115deg,#263d75,#34316d 65%,#185b69);border:1px solid #ffffff20;border-radius:24px;padding:27px 30px;margin-bottom:25px;box-shadow:0 18px 55px #0003}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:#c6d5ff}
+.hero h2{font-size:25px;margin:8px 0}
+.hero p{margin:5px 0;color:#d4def8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.card{background:linear-gradient(145deg,var(--panel),#11192c);border:1px solid var(--line);border-radius:19px;padding:19px}
+.date{color:var(--teal);font-size:12px;font-weight:700}
+.card h3{margin:7px 0 3px}
+.muted{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;margin-top:15px;flex-wrap:wrap}
+.small{background:#ffffff10;border:1px solid #ffffff12;padding:7px 10px;border-radius:9px;font-size:12px}
+.small:hover{background:#ffffff20}
+.danger{color:#ff9b9b}
+.toolbar{display:flex;gap:10px;margin-bottom:18px}
+.toolbar input{flex:1}
+.field,input,textarea,select{width:100%;background:#0d1528;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}
+.field:focus,input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.empty{padding:42px;text-align:center;border:1px dashed #3b4966;border-radius:18px;color:var(--muted)}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#050914c9;display:grid;place-items:center;padding:18px;z-index:10}
+.dialog{width:min(540px,100%);background:#141c32;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 25px 90px #0009}
+.dialog h2{margin:0 0 18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.formgrid label{display:block;color:var(--muted);font-size:12px}
+.formgrid input,.formgrid textarea,.formgrid select{margin-top:5px}
+.wide{grid-column:1/-1}
+.dialogfoot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.secondary{background:#ffffff12;padding:11px 15px;border-radius:11px}
+.settingrow{display:flex;justify-content:space-between;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+@media(max-width:650px){
+header{padding:0 16px;height:auto;min-height:68px;flex-wrap:wrap}
+.brand{font-size:18px}
+nav{width:100%;justify-content:space-between;padding:0 0 10px}
+.nav{padding:8px}
+.topline{align-items:flex-start}
+h1{font-size:25px}
+.hero{padding:22px}
+.formgrid{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.topline .primary{white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Termin<span>manager</span></div>
+<nav>
+<button class="nav active" data-page="home">Startseite</button>
+<button class="nav" data-page="all">Alle deine Termine</button>
+<button class="nav" data-page="settings">Einstellungen</button>
+<button class="primary" id="addBtn">＋ Termin</button>
+</nav>
+<div class="by">by jwan</div>
+</header>
 
-.loginbg{position:fixed;inset:0;background:radial-gradient(ellipse at 70% 0%,#344b8a88,transparent 45%),var(--bg);z-index:50;display:none;place-items:center;padding:20px}.loginbg.show{display:grid}.loginbox{width:min(440px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow)}.loginbox h1{font:800 27px Manrope;margin:0 0 8px}.loginbox p{font-size:13px;color:var(--muted);line-height:1.6}.loginbox label{display:grid;gap:7px;margin:14px 0;color:var(--muted);font-size:12px}.loginbox input{padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit;letter-spacing:3px}.loginbox .btn{width:100%;margin-top:10px}.loginlinks{display:flex;justify-content:space-between;gap:10px;margin-top:16px}.loginlinks button{border:0;background:none;color:#9eb3ff;font-size:12px}.notice{padding:12px;border:1px solid #d5a94b55;background:#d5a94b12;border-radius:10px;color:var(--muted);font-size:11px;line-height:1.5;margin:12px 0}.keybox{padding:14px;border:1px dashed var(--blue);border-radius:10px;word-break:break-all;font-family:monospace;color:var(--text);background:var(--surface2);font-size:13px}.settings .card button{margin:4px 5px 0 0}.mutedsmall{font-size:11px;color:var(--muted)}@media(max-width:720px){.loginbox{padding:23px}}
-</style></head>
-<body><header class="top"><div class="brand">Terminmanager</div><nav class="nav"><button class="active" data-page="home">Startseite</button><button data-page="appointments">Alle deine Termine</button><button data-page="settings">Einstellungen</button></nav><button class="topadd" id="topAdd" title="Neuen Termin erstellen" aria-label="Neuen Termin erstellen">+</button><button class="theme" id="theme" title="Darstellung wechseln">☼ / ☾</button><div class="by">by jwan</div></header>
-<main class="wrap" id="app"></main>
-<div class="loginbg show" id="loginbg"><section class="loginbox" id="loginbox"></section></div><nav class="mobile"><button data-page="home">⌂<span>Startseite</span></button><button data-page="appointments">▤<span>Termine</span></button><button class="add" id="mobileAdd">+</button><button data-page="settings">⚙<span>Einstellungen</span></button></nav>
-<div class="modalbg" id="modalbg"><section class="modal"><div class="modalhead"><h2 id="modalTitle">Neuer Termin</h2><button class="close" id="close">✕</button></div><form class="form" id="form"><label>Titel *<input id="title" required maxlength="90" placeholder="z. B. Zahnarzt"></label><div class="two"><label>Standort<input id="location" placeholder="z. B. Praxis Müller"></label><label>Adresse<input id="address" placeholder="Straße und Hausnummer"></label></div><div class="two"><label>Datum *<input id="date" type="date" required></label><label>Uhrzeit *<input id="time" type="time" required></label></div><label>Kategorie<select id="category"><option>Privat</option><option>Arbeit</option><option>Gesundheit</option><option>Schule</option><option>Freizeit</option><option>Sonstiges</option></select></label><label>Beschreibung<textarea id="description" rows="3" placeholder="Weitere Informationen …"></textarea></label><div><div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:9px">Erinnerung im Browser <span style="font-weight:400">(nur solange die Seite geöffnet ist)</span></div><div class="checks"><label><input type="checkbox" value="10080" checked> 1 Woche</label><label><input type="checkbox" value="1440" checked> 1 Tag</label><label><input type="checkbox" value="0" checked> Am Tag</label><label><input type="checkbox" value="15"> 15 Min.</label><label><input type="checkbox" value="30"> 30 Min.</label><label><input type="checkbox" value="60"> 1 Std.</label><label><input type="checkbox" value="120"> 2 Std.</label><label><input type="checkbox" value="4320"> 3 Tage</label><label><input type="checkbox" value="20160"> 2 Wochen</label></div></div><div class="modalfoot"><button type="button" class="btn secondary" id="cancel">Abbrechen</button><button class="btn" type="submit">Termin speichern</button></div></form></section></div><div class="toast" id="toast"></div>
-<script src="./config.js"></script>
-<script src="./app.js" defer></script></body></html>
+<main>
+<section id="homePage">
+<div class="topline">
+<div>
+<h1>Deine Übersicht</h1>
+<div class="sub">Die nächsten Termine auf einen Blick.</div>
+</div>
+</div>
+<div id="homeContent"></div>
+</section>
+
+<section id="allPage" class="hidden">
+<div class="topline">
+<div>
+<h1>Alle deine Termine</h1>
+<div class="sub">Verwalte deine kommenden und vergangenen Termine.</div>
+</div>
+</div>
+<div class="toolbar">
+<input id="search" placeholder="Termine suchen …">
+</div>
+<div id="allContent"></div>
+</section>
+
+<section id="settingsPage" class="hidden">
+<h1>Einstellungen</h1>
+<div class="card" style="margin-top:22px">
+<div class="settingrow">
+<div>
+<b>Darstellung</b>
+<div class="muted">Zwischen Dark Mode und Light Mode wechseln.</div>
+</div>
+<button class="small" id="themeBtn">Light Mode</button>
+</div>
+<div class="settingrow">
+<div>
+<b>Daten exportieren</b>
+<div class="muted">Lade deine Termine als JSON-Datei herunter.</div>
+</div>
+<button class="small" id="exportBtn">Exportieren</button>
+</div>
+<p class="muted">Deine Termine werden in diesem Browser auf diesem Gerät gespeichert. Für Synchronisierung zwischen Geräten und zuverlässige Erinnerungen bei geschlossener Website ist später ein Backend erforderlich.</p>
+</div>
+</section>
+</main>
+
+<div id="modal" class="modal hidden">
+<form class="dialog" id="form">
+<h2 id="modalTitle">Termin erstellen</h2>
+<input type="hidden" id="editId">
+<div class="formgrid">
+<label class="wide">Titel *
+<input id="title" required maxlength="100" placeholder="z. B. Arzttermin">
+</label>
+<label>Datum *
+<input id="date" type="date" required>
+</label>
+<label>Uhrzeit *
+<input id="time" type="time" required>
+</label>
+<label>Ort
+<input id="place" placeholder="z. B. Köln">
+</label>
+<label>Kategorie
+<select id="category">
+<option>Privat</option>
+<option>Arbeit</option>
+<option>Schule</option>
+<option>Gesundheit</option>
+<option>Sonstiges</option>
+</select>
+</label>
+<label class="wide">Adresse
+<input id="address" placeholder="Optionale Adresse">
+</label>
+<label class="wide">Beschreibung
+<textarea id="description" rows="3" placeholder="Weitere Informationen …"></textarea>
+</label>
+</div>
+<div class="dialogfoot">
+<button type="button" class="secondary" id="cancelBtn">Abbrechen</button>
+<button class="primary" type="submit">Speichern</button>
+</div>
+</form>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let appointments=JSON.parse(localStorage.getItem('tm_appointments')||'[]');
+let page='home';
+
+const save=()=>localStorage.setItem('tm_appointments',JSON.stringify(appointments));
+const dateObj=a=>new Date(a.date+'T'+(a.time||'00:00'));
+const fmt=a=>new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(dateObj(a))+' · '+a.time+' Uhr';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function card(a){
+return `<article class="card">
+<div class="date">${esc(fmt(a))}</div>
+<h3>${esc(a.title)}</h3>
+<div class="muted">${esc(a.category)}${a.place?' · '+esc(a.place):''}</div>
+${a.description?`<p class="muted">${esc(a.description)}</p>`:''}
+<div class="actions">
+<button class="small" onclick="edit('${a.id}')">Bearbeiten</button>
+<button class="small" onclick="duplicateA('${a.id}')">Duplizieren</button>
+<button class="small" onclick="doneA('${a.id}')">${a.done?'Wieder öffnen':'Erledigt'}</button>
+<button class="small danger" onclick="deleteA('${a.id}')">Löschen</button>
+</div>
+</article>`;
+}
+
+function render(){
+const now=new Date();
+const up=appointments.filter(a=>!a.done&&dateObj(a)>=now).sort((a,b)=>dateObj(a)-dateObj(b));
+const week=up.filter(a=>(dateObj(a)-now)<=7*86400000).slice(0,3);
+let h=$('#homeContent');
+
+if(!week.length){
+h.innerHTML='<div class="empty">Keine Termine</div>';
+}else{
+let first=week[0];
+let days=Math.ceil((dateObj(first)-now)/86400000);
+h.innerHTML=`<div class="hero">
+<div class="eyebrow">Nächster Termin · ${days===0?'Heute':days===1?'Morgen':'in '+days+' Tagen'}</div>
+<h2>${esc(first.title)}</h2>
+<p>${esc(fmt(first))}${first.place?' · '+esc(first.place):''}</p>
+</div>
+${week.length>1?`<div class="grid">${week.slice(1).map(card).join('')}</div>`:''}`;
+}
+
+const q=($('#search')?.value||'').toLowerCase();
+const sorted=[...appointments].sort((a,b)=>dateObj(a)-dateObj(b)).filter(a=>(a.title+' '+a.place+' '+a.category).toLowerCase().includes(q));
+$('#allContent').innerHTML=sorted.length?`<div class="grid">${sorted.map(card).join('')}</div>`:'<div class="empty">Keine Termine gefunden.</div>';
+}
+
+function show(p){
+page=p;
+['home','all','settings'].forEach(x=>{$('#'+x+'Page').classList.toggle('hidden',x!==p)});
+document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+render();
+}
+
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>show(b.dataset.page));
+$('#search').oninput=render;
+
+function openForm(a){
+$('#form').reset();
+$('#editId').value=a?.id||'';
+$('#modalTitle').textContent=a?'Termin bearbeiten':'Termin erstellen';
+['title','date','time','place','category','address','description'].forEach(k=>$('#'+k).value=a?.[k]|| (k==='category'?'Privat':''));
+$('#modal').classList.remove('hidden');
+}
+
+$('#addBtn').onclick=()=>openForm();
+$('#cancelBtn').onclick=()=>$('#modal').classList.add('hidden');
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.add('hidden')};
+
+$('#form').onsubmit=e=>{
+e.preventDefault();
+let id=$('#editId').value;
+let a={
+id:id||crypto.randomUUID(),
+title:$('#title').value.trim(),
+date:$('#date').value,
+time:$('#time').value,
+place:$('#place').value,
+category:$('#category').value,
+address:$('#address').value,
+description:$('#description').value,
+done:false
+};
+if(id){
+let old=appointments.find(x=>x.id===id);
+a.done=old.done;
+appointments=appointments.map(x=>x.id===id?a:x);
+}else{
+appointments.push(a);
+}
+save();
+$('#modal').classList.add('hidden');
+render();
+};
+
+window.edit=id=>openForm(appointments.find(a=>a.id===id));
+
+window.deleteA=id=>{
+if(confirm('Diesen Termin wirklich löschen?')){
+appointments=appointments.filter(a=>a.id!==id);
+save();
+render();
+}
+};
+
+window.duplicateA=id=>{
+let a=appointments.find(a=>a.id===id);
+appointments.push({...a,id:crypto.randomUUID(),title:a.title+' (Kopie)',done:false});
+save();
+render();
+};
+
+window.doneA=id=>{
+let a=appointments.find(a=>a.id===id);
+a.done=!a.done;
+save();
+render();
+};
+
+$('#themeBtn').onclick=()=>{
+let light=document.body.classList.toggle('light');
+document.documentElement.style.colorScheme=light?'light':'dark';
+if(light){
+document.documentElement.style.setProperty('--bg','#eef2fb');
+document.documentElement.style.setProperty('--panel','#fff');
+document.documentElement.style.setProperty('--panel2','#f4f6fc');
+document.documentElement.style.setProperty('--text','#17213a');
+document.documentElement.style.setProperty('--muted','#65718b');
+document.documentElement.style.setProperty('--line','#d9e0ef');
+$('#themeBtn').textContent='Dark Mode';
+}else{
+[['--bg','#0b1020'],['--panel','#141c32'],['--panel2','#1a2540'],['--text','#eef3ff'],['--muted','#9ba9c5'],['--line','#293653']].forEach(([k,v])=>document.documentElement.style.setProperty(k,v));
+$('#themeBtn').textContent='Light Mode';
+}
+};
+
+$('#exportBtn').onclick=()=>{
+let blob=new Blob([JSON.stringify(appointments,null,2)],{type:'application/json'});
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='terminmanager-export.json';
+a.click();
+URL.revokeObjectURL(a.href);
+};
+
+render();
+</script>
+</body>
+</html>
