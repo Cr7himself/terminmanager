@@ -1,7 +1,5 @@
-// Öffentliche Konfiguration. Diese Werte dürfen im Browser stehen.
-// Supabase Dashboard → Project Settings → API: Project URL + anon/public key
 window.TM_CONFIG = {
-  SUPABASE_URL: "https://DEIN-PROJEKT.supabase.co",
-  SUPABASE_ANON_KEY: "DEIN_SUPABASE_ANON_PUBLIC_KEY",
+  SUPABASE_URL: ifkwblxzhfskupmtkeki,
+  SUPABASE_ANON_KEY: sb_publishable_twaxXAv1v9NI1LkPGNGM5g_ur-mubJO,
   VAPID_PUBLIC_KEY: "DEIN_VAPID_PUBLIC_KEY"
 };
