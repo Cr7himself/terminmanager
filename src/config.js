@@ -1,2 +1,2 @@
-export const SUPABASE_URL = "DEINE_PROJECT_URL";
-export const SUPABASE_ANON_KEY = "DEIN_PUBLISHABLE_KEY";
+export const SUPABASE_URL = ifkwblxzhfskupmtkeki;
+export const SUPABASE_ANON_KEY = sb_publishable_twaxXAv1v9NI1LkPGNGM5g_ur-mubJO;
