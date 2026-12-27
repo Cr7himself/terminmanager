@@ -1,3 +1,4 @@
+
 (() => {
 "use strict";
 
@@ -258,7 +259,6 @@ function row(item) {
             </h3>
 
             <div class="rowmeta">
-
                 <span>
                     ◷ ${fmt(date, {
                         weekday: "short",
@@ -274,7 +274,6 @@ function row(item) {
                 <span>
                     ${esc(item.category || "Privat")}
                 </span>
-
             </div>
         </div>
 
@@ -1172,7 +1171,10 @@ function showLogin(mode = "login", key = "") {
                 nicht zurückgesetzt werden.
             </div>
 
-            <button class="btn">
+            <div id="authError" role="alert" aria-live="polite"
+                hidden style="margin:14px 0;padding:12px;border-radius:10px;background:#7f1d1d;color:#fff;font-size:13px;line-height:1.5;white-space:pre-wrap"></div>
+
+            <button class="btn" type="submit">
                 Konto erstellen
             </button>
 
@@ -1240,7 +1242,10 @@ function showLogin(mode = "login", key = "") {
                 Auf diesem Gerät angemeldet bleiben
             </label>
 
-            <button class="btn">
+            <div id="authError" role="alert" aria-live="polite"
+                hidden style="margin:14px 0;padding:12px;border-radius:10px;background:#7f1d1d;color:#fff;font-size:13px;line-height:1.5;white-space:pre-wrap"></div>
+
+            <button class="btn" type="submit">
                 Anmelden
             </button>
 
@@ -1268,11 +1273,21 @@ function showLogin(mode = "login", key = "") {
         event.preventDefault();
 
         const pin = $("#pin").value;
+        const errorBox = $("#authError");
+
+        if (errorBox) {
+            errorBox.hidden = true;
+            errorBox.textContent = "";
+        }
 
         if (!validPin(pin)) {
-            toast(
-                "Bitte gib genau sechs Ziffern ein."
-            );
+            if (errorBox) {
+                errorBox.textContent =
+                    "Bitte gib genau sechs Ziffern ein.";
+                errorBox.hidden = false;
+            } else {
+                toast("Bitte gib genau sechs Ziffern ein.");
+            }
             return;
         }
 
@@ -1357,8 +1372,22 @@ function showLogin(mode = "login", key = "") {
             await refresh();
 
         } catch (error) {
-            console.error(error);
-            toast(error.message);
+            console.error(
+                "Anmeldung/Kontoerstellung fehlgeschlagen:",
+                error
+            );
+
+            const currentErrorBox = $("#authError");
+
+            const message = error?.message ||
+                "Unbekannter Fehler. Bitte versuche es erneut.";
+
+            if (currentErrorBox) {
+                currentErrorBox.textContent = message;
+                currentErrorBox.hidden = false;
+            } else {
+                toast(message);
+            }
 
         } finally {
             submitButton.disabled = false;
