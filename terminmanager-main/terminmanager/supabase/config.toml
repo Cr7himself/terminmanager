@@ -1,0 +1,5 @@
+project_id = "terminmanager"
+[functions.terminmanager]
+verify_jwt = false
+[functions.dispatch-reminders]
+verify_jwt = false
