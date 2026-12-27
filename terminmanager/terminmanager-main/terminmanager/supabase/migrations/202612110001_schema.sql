@@ -1,0 +1,19 @@
+create extension if not exists pgcrypto;
+create table if not exists public.tm_accounts(id uuid primary key default gen_random_uuid(), account_key_hash text unique not null, pin_salt text not null, pin_hash text not null, created_at timestamptz not null default now());
+create table if not exists public.tm_sessions(id uuid primary key default gen_random_uuid(), account_id uuid not null references public.tm_accounts(id) on delete cascade, token_hash text unique not null, expires_at timestamptz not null, created_at timestamptz not null default now());
+create table if not exists public.tm_login_attempts(account_key_hash text primary key, attempts int not null default 0, window_started_at timestamptz not null default now(), locked_until timestamptz);
+create table if not exists public.tm_appointments(id uuid primary key default gen_random_uuid(), account_id uuid not null references public.tm_accounts(id) on delete cascade, title text not null check(length(title) between 1 and 90), location text not null default '', address text not null default '', description text not null default '', category text not null default 'Privat', starts_at timestamptz not null, done boolean not null default false, reminders integer[] not null default array[10080,1440,0], created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+create table if not exists public.tm_push_subscriptions(id uuid primary key default gen_random_uuid(), account_id uuid not null references public.tm_accounts(id) on delete cascade, endpoint text not null unique, subscription jsonb not null, device text not null default 'Gerät', created_at timestamptz not null default now());
+create table if not exists public.tm_reminder_jobs(id uuid primary key default gen_random_uuid(), account_id uuid not null references public.tm_accounts(id) on delete cascade, appointment_id uuid not null references public.tm_appointments(id) on delete cascade, starts_at timestamptz not null, reminder_minutes integer not null, scheduled_for timestamptz not null, status text not null default 'pending' check(status in ('pending','processing','sent','failed','skipped')), sent_at timestamptz, unique(appointment_id,reminder_minutes));
+create index if not exists tm_jobs_due_idx on public.tm_reminder_jobs(status,scheduled_for);
+create index if not exists tm_appointments_owner_date_idx on public.tm_appointments(account_id,starts_at);
+create or replace function public.tm_schedule_reminders() returns trigger language plpgsql as $$ begin
+ delete from public.tm_reminder_jobs where appointment_id=new.id;
+ if not new.done then insert into public.tm_reminder_jobs(account_id,appointment_id,starts_at,reminder_minutes,scheduled_for,status)
+ select new.account_id,new.id,new.starts_at,m,new.starts_at-(m||' minutes')::interval,case when new.starts_at-(m||' minutes')::interval<=now() then 'skipped' else 'pending' end from unnest(new.reminders) m;
+ end if; return new; end $$;
+drop trigger if exists tm_appointment_reminders on public.tm_appointments;
+create trigger tm_appointment_reminders after insert or update of starts_at,reminders,done on public.tm_appointments for each row execute function public.tm_schedule_reminders();
+-- All access is mediated by Edge Functions using the service role. Browser roles get no table access.
+alter table public.tm_accounts enable row level security; alter table public.tm_sessions enable row level security; alter table public.tm_login_attempts enable row level security; alter table public.tm_appointments enable row level security; alter table public.tm_push_subscriptions enable row level security; alter table public.tm_reminder_jobs enable row level security;
+revoke all on public.tm_accounts,public.tm_sessions,public.tm_login_attempts,public.tm_appointments,public.tm_push_subscriptions,public.tm_reminder_jobs from anon, authenticated;
